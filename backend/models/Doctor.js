@@ -1,9 +1,10 @@
 const mongoose = require('mongoose');
 
 const doctorSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  specialty: { type: String, required: true },
-  availableSlots: [String],
+  name:            { type: String, required: true },
+  specialization:  { type: String, required: true },
+  consultationFee: { type: Number, required: true, min: 100, max: 5000 },
+  isAvailable:     { type: Boolean, default: true },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Doctor', doctorSchema);

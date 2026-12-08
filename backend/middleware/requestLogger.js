@@ -1,5 +1,8 @@
 const requestLogger = (req, res, next) => {
-  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`[${req.method}] ${req.path} ${res.statusCode} ${Date.now() - start}ms`);
+  });
   next();
 };
 

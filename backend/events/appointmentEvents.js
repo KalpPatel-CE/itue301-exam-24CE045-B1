@@ -1,6 +1,5 @@
-const EventEmitter = require('events');
-const appointmentEvents = new EventEmitter();
+const { EventEmitter } = require('events');
 
-require('../listeners/reminderListener')(appointmentEvents);
+class AppointmentEvents extends EventEmitter {}
 
-module.exports = appointmentEvents;
+module.exports = new AppointmentEvents();

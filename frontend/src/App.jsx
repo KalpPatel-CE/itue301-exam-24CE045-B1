@@ -1,20 +1,48 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
-import DoctorPanel from './pages/DoctorPanel';
+
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 export default function App() {
   return (
     <>
       <NavBar />
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/book" element={<ProtectedRoute roles={['patient']}><BookAppointmentPage /></ProtectedRoute>} />
-        <Route path="/my-appointments" element={<ProtectedRoute roles={['patient']}><MyAppointmentsPage /></ProtectedRoute>} />
-        <Route path="/doctor" element={<ProtectedRoute roles={['doctor']}><DoctorPanel /></ProtectedRoute>} />
+        <Route path="/" element={<LoginPage />} />
+
+        <Route
+          path="/book"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <BookAppointmentPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/my-appointments"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <MyAppointmentsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/doctor"
+          element={
+            <ProtectedRoute requiredRole="doctor">
+              <Suspense fallback={<div>Loading doctor tools…</div>}>
+                <DoctorPanel />
+              </Suspense>
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </>
   );
